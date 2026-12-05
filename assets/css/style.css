@@ -21,7 +21,7 @@
   --serif:       "EB Garamond", "Noto Serif JP", Georgia, "Times New Roman", serif;
   --jp:          "Noto Serif JP", "EB Garamond", serif;
   --base:        1.0625rem;
-  --measure:     42rem;
+  --measure:     40rem;   /* longest line of running prose, about 95 characters */
   --gutter:      clamp(1.5rem, 5vw, 4rem);
 }
 
@@ -54,7 +54,7 @@ body::before {
   background-size: cover;
   background-position: 35% 50%;
   background-repeat: no-repeat;
-  opacity: 0.07;
+  opacity: 0.05;
   z-index: -1;
   pointer-events: none;
 }
@@ -66,7 +66,7 @@ img { max-width: 100%; height: auto; display: block; }
 /* Layout shell ============================================================== */
 
 .shell {
-  max-width: 84rem;
+  max-width: 70rem;
   margin: 0 auto;
   padding-left: var(--gutter);
   padding-right: var(--gutter);
@@ -79,17 +79,14 @@ img { max-width: 100%; height: auto; display: block; }
   width: 100%;
 }
 
-/* Main fills the shell too — no more narrow centered column.
-   Prose blocks inside cap themselves and center for readability. */
+/* Main fills the shell. Running prose is capped at --measure and starts at
+   the same left edge as the headings, tables and comment grids. */
 main {
   width: 100%;
 }
 
-main > h1 { max-width: 60rem; margin-left: auto; margin-right: auto; }
 main > .lede {
-  max-width: 56rem;
-  margin-left: auto;
-  margin-right: auto;
+  max-width: var(--measure);
   font-size: 1.3rem;
   line-height: 1.5;
   margin-bottom: 2.5rem;
@@ -97,12 +94,8 @@ main > .lede {
   font-style: italic;
 }
 main > p {
-  max-width: 56rem;
-  margin-left: auto;
-  margin-right: auto;
+  max-width: var(--measure);
 }
-
-/* On home the lede now lives inside the profile (which floats around the portrait). */
 
 /* Header =================================================================== */
 
@@ -156,12 +149,6 @@ main > p {
   line-height: 1;
   position: relative;
   z-index: 1;
-}
-
-.hanko:hover, .hanko:focus {
-  background: #a01d18;
-  border: 0;
-  transform: rotate(-1.5deg);
 }
 
 .site-name {
@@ -299,22 +286,16 @@ blockquote {
   font-style: italic;
 }
 
-/* Home: profile section — portrait floats left, bio wraps and fills below.
-   Avoids the dead-space problem that comes with a fixed 2-col grid. */
+/* Home: profile section — portrait in the left column, bio in the right
+   column, capped at --measure. On a phone the portrait sits above the bio. */
 
 .profile {
   display: block;
   margin: 0;
 }
 
-.profile::after {
-  content: "";
-  display: block;
-  clear: both;
-}
-
 .profile-portrait {
-  width: 22rem;
+  width: 20rem;
   max-width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -324,14 +305,16 @@ blockquote {
 }
 
 @media (min-width: 720px) {
-  .profile-portrait {
-    float: left;
-    margin: 0.4rem 2.75rem 1rem 0;
-    shape-outside: margin-box;
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(12rem, 20rem) minmax(0, var(--measure));
+    column-gap: 2.75rem;
+    align-items: start;
   }
+  .profile-portrait { margin-top: 0.4rem; }
 }
 
-.profile > .lede {
+.profile-text > .lede {
   font-size: 1.34rem;
   line-height: 1.45;
   font-style: italic;
@@ -340,23 +323,22 @@ blockquote {
   max-width: none;
 }
 
-.profile > p {
+.profile-text > p {
   font-size: 1.07rem;
   line-height: 1.7;
   max-width: none;
   margin-bottom: 1.25rem;
 }
 
-.profile > p:last-child { margin-bottom: 0; }
+.profile-text > p:last-child { margin-bottom: 0; }
 
-@media (max-width: 720px) {
-  .profile-portrait { margin: 0 auto 1.5rem; max-width: 18rem; }
+@media (max-width: 719px) {
+  .profile-portrait { margin: 0 0 1.5rem; width: 11rem; }
 }
 
-/* Horizontal facts strip — sits below the floated portrait + bio.
-   `clear: both` ensures it starts below the portrait even on short bios. */
+/* Horizontal facts strip — sits below the portrait and bio, full width. */
 .profile-meta {
-  clear: both;
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: 1.6rem 2.25rem;
@@ -420,29 +402,6 @@ blockquote {
   gap: 0.85rem;
 }
 
-.entry-image {
-  width: 100%;
-  max-width: 8rem;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border: 1px solid var(--rule);
-  filter: sepia(0.18) saturate(0.85) contrast(1.04);
-  opacity: 0.92;
-  transition: opacity 240ms ease, filter 320ms ease, transform 320ms ease;
-  display: block;
-}
-
-.entry:hover .entry-image,
-.entry:focus-within .entry-image {
-  opacity: 1;
-  filter: sepia(0) saturate(1) contrast(1);
-  transform: scale(1.01);
-}
-
-@media (max-width: 540px) {
-  .entry-image { max-width: 6rem; }
-}
-
 .entry-status {
   display: inline-block;
   font-size: 0.7rem;
@@ -492,7 +451,7 @@ blockquote {
   line-height: 1.65;
   color: var(--ink);
   margin: 0 0 0.85rem;
-  max-width: 52rem;
+  max-width: var(--measure);
 }
 
 .entry-links {
@@ -529,7 +488,6 @@ table.eval-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.95rem;
-  min-width: 30rem;
 }
 
 table.eval-table th,
@@ -567,6 +525,41 @@ table.eval-table th:first-child { padding-left: 0; }
 
 table.eval-table td:last-child,
 table.eval-table th:last-child { padding-right: 0; }
+
+/* Phone: the six-column summary table becomes one block per term, with each
+   rating labelled, so no column is pushed off the screen. */
+@media (max-width: 640px) {
+  table.eval-table th,
+  table.eval-table td { padding: 0.6rem 0.5rem; }
+
+  table.eval-stack thead { display: none; }
+  table.eval-stack,
+  table.eval-stack tbody,
+  table.eval-stack tr,
+  table.eval-stack th,
+  table.eval-stack td { display: block; }
+  table.eval-stack tr {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  table.eval-stack tbody tr:last-child { border-bottom: 0; }
+  table.eval-stack th,
+  table.eval-stack td {
+    border: 0;
+    padding: 0.15rem 0;
+  }
+  table.eval-stack td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  table.eval-stack td[data-label]::before {
+    content: attr(data-label);
+    color: var(--ink-soft);
+  }
+  table.eval-stack td[data-label="Course"]::before { content: none; }
+  table.eval-stack td[data-label="Course"] { display: block; }
+}
 
 /* CV layout ================================================================ */
 
@@ -619,11 +612,11 @@ table.eval-table th:last-child { padding-right: 0; }
 .quote-block {
   margin: 0;
   padding: 0.4rem 0 0.4rem 1.1rem;
-  border-left: 2px solid var(--rule);
-  font-style: italic;
-  color: var(--ink-soft);
-  font-size: 0.97rem;
-  line-height: 1.5;
+  border-left: 2px solid var(--indigo);
+  font-style: normal;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 .quote-block cite {
@@ -642,29 +635,6 @@ table.eval-table th:last-child { padding-right: 0; }
   grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
   gap: 1.25rem 2rem;
   margin: 0.75rem 0 2.5rem;
-}
-
-/* Hero banner (home only) ================================================== */
-
-.hero {
-  width: 100%;
-  max-width: 76rem;
-  margin: 0 auto 3.5rem;
-  position: relative;
-  aspect-ratio: 1200 / 380;
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  background: var(--paper-deep);
-}
-
-.hero-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-@media (max-width: 640px) {
-  .hero { aspect-ratio: 5 / 2; }
 }
 
 /* Contact card ============================================================= */
@@ -733,8 +703,9 @@ table.eval-table th:last-child { padding-right: 0; }
   h2 { font-size: 1.2rem; margin-top: 2.25rem; }
   .lede { font-size: 1.05rem; }
   .cv-row { grid-template-columns: 4.5rem 1fr; gap: 0.85rem; }
-  .site-nav { gap: 1.25rem; }
-  .site-nav a { font-size: 0.82rem; }
+  .site-nav { gap: 0.5rem 0.6rem; }
+  .site-nav a { font-size: 0.76rem; letter-spacing: 0.04em; }
+  .site-nav a[aria-current="page"]::before { margin-right: 0.3rem; }
 }
 
 /* ============================================================================
@@ -742,30 +713,12 @@ table.eval-table th:last-child { padding-right: 0; }
    Restrained throughout; honors prefers-reduced-motion.
 
    Concept:
-   - On first load, main content unfurls from top to bottom like a kakemono
-     (掛物, hanging scroll) being unrolled.
-   - Cross-page navigation slides actual shōji (障子) panels — washi paper with
-     wooden kumiko lattice — across the viewport, meeting at center, then
-     parting on the next page.
+   - Each section heading draws its short indigo rule on load.
+   - Cross-page navigation slides the old page out to the right and the new
+     page in from the left (Chromium browsers only).
    - The footer wave (seigaiha 青海波) drifts horizontally in a slow ambient loop,
      evoking ocean motion — a nod to Hokusai's wave imagery.
    ============================================================================ */
-
-@keyframes kakemono-unfurl {
-  from { clip-path: inset(0 0 100% 0); opacity: 0.85; }
-  to   { clip-path: inset(0 0 0 0);    opacity: 1; }
-}
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes stamp-in {
-  0%   { opacity: 0; transform: scale(1.22) rotate(7deg); }
-  60%  { opacity: 0.95; }
-  100% { opacity: 1; transform: scale(1) rotate(0deg); }
-}
 
 @keyframes line-draw {
   from { width: 0; opacity: 0.3; }
@@ -855,7 +808,7 @@ h2::before {
 
 @media print {
   body { background: white; color: black; font-size: 10.5pt; }
-  .site-nav, .kanji-mark, .seigaiha, .site-footer-inner, .cv-pdf-link { display: none; }
+  .site-nav, .seigaiha, .site-footer-inner, .cv-pdf-link { display: none; }
   .shell { padding: 0; max-width: 100%; }
   .site-header { border-bottom: 1px solid #000; padding: 0 0 0.5rem; margin-bottom: 1.25rem; }
   .site-name { font-size: 1.5rem; }

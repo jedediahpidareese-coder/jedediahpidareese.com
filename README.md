@@ -6,47 +6,31 @@ with a custom Namecheap domain.
 ## Files
 
 - `index.html` — home
-- `research.html`, `teaching.html`, `cv.html`, `contact.html` — inner pages
+- `research.html`, `teaching.html`, `evaluations.html`, `cv.html`, `contact.html` — inner pages
+- `the-pivotal-voter.html`, `what-one-vote-is-worth.html` — two vote essays still in
+  development. They are listed in `.gitignore` and are not published (taken off the
+  site 2026-12-04). Each contains its own styles and data and does not use `style.css`.
 - `404.html` — served when a URL doesn't exist
-- `assets/css/style.css` — all styling lives here. Colors, fonts, and spacing
-  are CSS custom properties at the top of the file.
-- `assets/img/portrait.jpg` — your headshot (you need to add this — see below)
-- `assets/cv.pdf` — your current CV PDF (you need to add this — see below)
+- `assets/css/style.css` — styling for every page except the two essays. Colors,
+  fonts, and spacing are CSS custom properties at the top of the file.
+- `assets/img/portrait.jpg` — the headshot on the home page
+- `assets/cv.pdf`, `assets/teaching-philosophy.pdf`, `assets/teaching-evaluations.pdf`,
+  `assets/domain-abolition-1871.pdf`, `assets/post-3-11-japan.pdf` — hosted PDFs.
+  Replace a file in place and raise the `?v=` number on every link to it.
+- `Syllabi/` — syllabus PDFs linked from the teaching page
 - `CNAME` — tells GitHub Pages which domain serves this site
 - `.nojekyll` — tells GitHub Pages not to run Jekyll on the site
 
 ## Design notes
 
-A few elements you'll see and might want to know about:
-
-- **Hanko (印)**: the small vermilion seal next to your name reads 経世
-  (*keisei*) — the classical phrase meaning roughly "to govern the world",
-  the etymological root of 経済 (*keizai*, "economy"). It's a scholar's seal,
-  not a name seal — it marks the work, not the worker. Edit it in the header
-  of each `.html` file if you'd prefer different characters.
-- **Hero banner (home only)**: the seigaiha (青海波, "blue sea waves") wave
-  pattern is hand-drawn in SVG inside `index.html`. The faint 史 (*shi*,
-  "history") character on the right is a watermark; the line below reads
-  江戸・明治・大正 — Edo, Meiji, Taishō. To swap the watermark to a
-  different kanji (e.g. 政 *sei*, government; 経 *kei*, economy/classic),
-  edit the `<text>` element in the hero `<svg>` block in `index.html`.
-- **Footer wave**: the seigaiha pattern at the foot of every page.
-
-If you'd rather replace the SVG hero with a real Edo-period artwork:
-
-1. Find a public-domain image you like. Good sources: <https://www.metmuseum.org/art/collection/search>
-   (filter "Open Access"), Library of Congress, Smithsonian Open Access.
-   Recommended search terms: "tokugawa map", "hiroshige", "edo period scroll",
-   "ukiyo-e landscape". Pick something wide (3:1 to 4:1).
-2. Save it as `assets/img/hero.jpg`.
-3. In `index.html`, replace the entire `<div class="hero">…</div>` block with:
-   ```html
-   <div class="hero" aria-hidden="true">
-     <img class="hero-img" src="assets/img/hero.jpg" alt="">
-   </div>
-   ```
-4. In `assets/css/style.css`, change `.hero { aspect-ratio: 1200 / 320; … }`
-   so the image fits how you want — or add `.hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }`.
+- **Hanko (印)**: the vermilion seal next to the name reads 慈恵努, ateji for
+  ジェド (Jed): compassion, blessing, endeavor. The red field is
+  `assets/img/hanko.svg`; the three characters are in the header of each `.html` file.
+- **Great Wave watermark**: `assets/img/hero.jpg` (Hokusai's Great Wave) sits behind
+  every page that uses `style.css`, at 5 percent opacity. The opacity is set in
+  `body::before` near the top of `style.css`.
+- **Footer wave**: the seigaiha (青海波, "blue sea waves") pattern at the foot of
+  every page.
 
 ## Editing the site
 
@@ -70,8 +54,6 @@ Easiest way (no command line): edit files directly in the GitHub web UI.
 - **Change colors or fonts:** open `assets/css/style.css`. The first ~25 lines
   define `--ink`, `--paper`, `--indigo`, fonts, and spacing as variables. Change
   those and the whole site updates.
-- **Change the kanji watermark on the home page:** in `index.html`, find
-  `<span class="kanji-mark">…</span>` and edit the characters.
 
 ## Local preview
 
