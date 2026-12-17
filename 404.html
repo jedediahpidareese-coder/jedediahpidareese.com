@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Noto+Serif+JP:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css?v=13">
   <script>
-  /* After the visit is counted, remove the tracking tag (?utm_campaign=...) from the address bar. */
+  /* After both counters have recorded the visit, remove the tracking tag (?utm_campaign=...) from the address bar. */
   window.goatcounter = {path: function(p) {
-    setTimeout(function() {
+    var strip = function() {
       try {
         var u = new URL(location.href), changed = false;
         ['utm_campaign', 'campaign', 'utm_source', 'utm_medium', 'ref', 'src', 'source'].forEach(function(k) {
@@ -19,7 +19,9 @@
         });
         if (changed) history.replaceState(null, '', u.pathname + u.search + u.hash);
       } catch (e) {}
-    }, 0);
+    };
+    var later = function() { setTimeout(strip, 500); };
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
     return p;
   }};
   </script>
